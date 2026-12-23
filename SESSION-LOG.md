@@ -4,6 +4,19 @@ Registro detallado de cambios al sitio caissaviva.com, por sesión de trabajo co
 
 ---
 
+## Sesión 2026-12-23 — Correcciones tras el diagnóstico
+
+Cambios publicados tras la aprobación del responsable:
+
+- Logo ligero, iconos, `sitemap.xml`, `robots.txt` y enlaces `hreflang` entre idiomas.
+- Accesibilidad: contraste de etiquetas, estado del menú del teléfono y elemento `<main>`.
+- `_config.yml` para que las notas `.md` no se publiquen en el sitio.
+- Textos: descripción del instructor y botón de apoyo.
+
+Pendiente: cambios del formulario, a la espera de la validación legal del aviso de privacidad.
+
+---
+
 ## Sesión 2026-04-24 — Reoptimización de estructura + versiones EN y FR
 
 ### Objetivo de la sesión
@@ -72,8 +85,6 @@ Traducción completa al francés:
 
 #### 4. Deploy
 
-- Repositorio clonado localmente en:
-  `C:\Users\OmarAMartinez\OneDrive - Major Logistics SRL\Documents\06 APLICACIONES\Repositorio\GitHub\caissaviva-website`
 - Commit: `672a0ef` — "Optimizar estructura nav y agregar versiones EN y FR"
 - Push exitoso a `origin/main`
 - GitHub Pages regeneró el sitio automáticamente

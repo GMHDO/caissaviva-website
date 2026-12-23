@@ -7,10 +7,9 @@ Sitio web oficial de la **Fundación CaissaViva**, ONG de ajedrez educativo en R
 - **Dominio:** caissaviva.com
 - **Hosting:** GitHub Pages (gratuito)
 - **Registrador DNS:** GoDaddy
-- **Cuenta GitHub:** Pacosbell-ai
-- **Repositorio:** https://github.com/Pacosbell-ai/caissaviva-website
+- **Organización de GitHub:** GMHDO (antes, cuenta Pacosbell-ai)
+- **Repositorio:** https://github.com/GMHDO/caissaviva-website (público: no incluir datos internos ni personales)
 - **Rama principal:** `main`
-- **Responsable:** Omar A. Martinez — Fundador (`omartinez@gmh.do`)
 
 ---
 
@@ -21,7 +20,11 @@ Sitio **estático multi-idioma** servido directamente desde GitHub Pages. HTML +
 ```
 caissaviva-website/
 ├── index.html              ← Español (default, caissaviva.com/)
-├── logo.png                ← Logo compartido por todas las versiones
+├── logo.png                ← Logo original (vista previa al compartir y datos estructurados)
+├── logo.webp               ← Logo ligero que muestran las páginas
+├── favicon.ico, apple-touch-icon.png  ← Iconos del sitio
+├── robots.txt, sitemap.xml ← Datos para buscadores
+├── _config.yml             ← Evita que GitHub Pages publique los .md
 ├── en/
 │   └── index.html          ← English (caissaviva.com/en/)
 ├── fr/
@@ -34,7 +37,7 @@ caissaviva-website/
 
 - **Idioma por defecto:** Español (raíz del sitio)
 - **Versiones traducidas:** Subdirectorios `en/` y `fr/`
-- **Referencia al logo:** Desde subdirectorios usar `../logo.png`, desde raíz usar `logo.png`
+- **Referencia al logo:** Desde subdirectorios usar `../logo.webp`, desde raíz usar `logo.webp`
 - **IDs de sección:** Traducidos por idioma (ej. `#contacto` en ES, `#support` en EN, `#soutien` en FR)
 - **Selector de idioma:** Presente en el nav de las 3 versiones con enlaces cruzados
 - **Formulario:** FormSubmit.co (sin cuenta) → `fundacion@caissaviva.com`. El campo `_subject` identifica el idioma del origen
@@ -97,7 +100,7 @@ El dominio tiene registros MX/SPF/DKIM/DMARC configurados para **Microsoft 365**
 
 Los 4 registros A del apex (`@`) apuntan a GitHub Pages:
 - `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-- CNAME `www` → `pacosbell-ai.github.io`
+- CNAME `www` → `pacosbell-ai.github.io` (cuenta anterior; pendiente cambiar a `gmhdo.github.io`)
 
 ---
 
@@ -106,9 +109,9 @@ Los 4 registros A del apex (`@`) apuntan a GitHub Pages:
 ### Para actualizar el sitio
 
 **Opción A — GitHub Desktop / terminal (preferida):**
-1. Clone local en: `C:\Users\OmarAMartinez\OneDrive - Major Logistics SRL\Documents\06 APLICACIONES\Repositorio\GitHub\caissaviva-website`
-2. Editar archivos localmente
-3. `git add .` → `git commit` → `git push`
+1. Crear una rama en el clon local y editar ahí
+2. Revisar los cambios en los tres idiomas
+3. Con la aprobación del responsable, integrar en `main` y hacer push (publica al instante)
 4. GitHub Pages regenera en 1-2 minutos
 
 **Opción B — GitHub web:**

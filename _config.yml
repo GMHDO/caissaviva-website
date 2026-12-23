@@ -1,0 +1,4 @@
+# Notas de trabajo: no se publican en el sitio
+exclude:
+  - CLAUDE.md
+  - SESSION-LOG.md
