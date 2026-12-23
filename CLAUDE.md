@@ -84,7 +84,7 @@ caissaviva-website/
 | Email        | fundacion@caissaviva.com                                 |
 | Teléfono     | +1 (849) 357-7625                                        |
 | Ubicación    | Santo Domingo, República Dominicana                      |
-| Instructor   | Freddy Alberto Gil — Instructor FIDE, Árbitro Nacional y FIDE |
+| Instructor   | Freddy Alberto Gil — Árbitro nacional e instructor |
 
 ---
 
