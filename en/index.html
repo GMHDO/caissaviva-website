@@ -9,6 +9,12 @@
     <meta name="author" content="CaissaViva Foundation">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://caissaviva.com/en/">
+    <link rel="alternate" hreflang="es" href="https://caissaviva.com/">
+    <link rel="alternate" hreflang="en" href="https://caissaviva.com/en/">
+    <link rel="alternate" hreflang="fr" href="https://caissaviva.com/fr/">
+    <link rel="alternate" hreflang="x-default" href="https://caissaviva.com/">
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
     <!-- Open Graph -->
     <meta property="og:title" content="CaissaViva Foundation — Educational chess in the Dominican Republic">
@@ -65,6 +71,7 @@
             --gold: #D4952A;
             --gold-light: #E8B85E;
             --gold-dark: #B07A1E;
+            --gold-text: #8F6015;
             --cream: #F5EDE0;
             --cream-light: #FDF9F3;
             --white: #FFFFFF;
@@ -76,6 +83,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 1.5rem;
             font-size: 16px;
         }
 
@@ -325,7 +333,7 @@
             font-weight: 600;
             letter-spacing: 0.15em;
             text-transform: uppercase;
-            color: var(--gold);
+            color: var(--gold-text);
             margin-bottom: 0.75rem;
         }
 
@@ -497,6 +505,7 @@
             color: var(--cream);
         }
 
+        #vision .section-label { color: var(--gold); }
         #vision .section-title { color: var(--cream); }
         #vision .section-subtitle { color: rgba(245, 237, 224, 0.7); }
 
@@ -747,7 +756,7 @@
 
         .footer-copy {
             font-size: 0.8rem;
-            color: rgba(245, 237, 224, 0.35);
+            color: rgba(245, 237, 224, 0.6);
             border-top: 1px solid rgba(255, 255, 255, 0.06);
             padding-top: 1.5rem;
         }
@@ -827,7 +836,7 @@
     <nav>
         <div class="nav-inner">
             <a href="#" class="nav-logo">
-                <img src="../logo.png" alt="CaissaViva Logo">
+                <img src="../logo.webp" width="400" height="600" alt="CaissaViva Logo">
                 <span>CaissaViva</span>
             </a>
             <ul class="nav-links" id="navLinks">
@@ -837,16 +846,17 @@
                 <li><a href="#support" class="nav-cta">Support Us</a></li>
                 <li class="lang-switch"><a href="../" title="Español">ES</a> | <a href="../fr/" title="Français">FR</a></li>
             </ul>
-            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+            <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </nav>
 
+    <main>
     <!-- ── Hero ── -->
     <section class="hero">
         <div class="hero-content">
-            <img src="../logo.png" alt="CaissaViva Foundation — The goddess Caissa holding a chess queen" class="hero-logo">
+            <img src="../logo.webp" width="400" height="600" alt="CaissaViva Foundation — The goddess Caissa holding a chess queen" class="hero-logo">
             <h1><span class="gold">CaissaViva</span> Foundation</h1>
             <p>We transform lives through chess. We develop strategic thinking, discipline, and resilience in Dominican children and youth.</p>
             <div class="hero-buttons">
@@ -1088,6 +1098,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- ── Footer ── -->
     <footer>
         <div class="footer-logo">CaissaViva</div>
@@ -1105,13 +1117,15 @@
     <script>
         // Mobile menu toggle
         document.getElementById('menuToggle').addEventListener('click', function() {
-            document.getElementById('navLinks').classList.toggle('active');
+            const open = document.getElementById('navLinks').classList.toggle('active');
+            this.setAttribute('aria-expanded', open);
         });
 
         // Close mobile menu on link click
         document.querySelectorAll('.nav-links a').forEach(link => {
             link.addEventListener('click', () => {
                 document.getElementById('navLinks').classList.remove('active');
+                document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
             });
         });
 
