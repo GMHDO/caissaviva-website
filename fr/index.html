@@ -696,6 +696,37 @@
 
         .form-group textarea { resize: vertical; min-height: 100px; }
 
+        .form-trap { display: none; }
+
+        .form-ok {
+            background: var(--cream);
+            border-left: 4px solid var(--gold);
+            padding: 0.85rem 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-privacy {
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-privacy p { margin-bottom: 0.5rem; }
+        .form-privacy a { color: var(--gold-text); }
+
+        .form-consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-consent input {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
         .btn-submit {
             width: 100%;
             background: var(--gold);
@@ -1064,10 +1095,11 @@
 
                 <div class="contact-form reveal">
                     <h3>Écrivez-nous</h3>
+                    <p class="form-ok" id="formOk" role="status" hidden>Merci. Votre message a été envoyé.</p>
                     <form action="https://formsubmit.co/fundacion@caissaviva.com" method="POST">
                         <input type="hidden" name="_subject" value="Nouveau message depuis caissaviva.com (FR)">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_next" value="https://caissaviva.com/fr/#soutien">
+                        <input type="text" name="_honey" class="form-trap" tabindex="-1" autocomplete="off" aria-label="Ne remplissez pas ce champ">
+                        <input type="hidden" name="_next" value="https://caissaviva.com/fr/?ok=1#soutien">
                         <div class="form-group">
                             <label for="name">Nom complet</label>
                             <input type="text" id="name" name="name" required placeholder="Votre nom">
@@ -1090,6 +1122,14 @@
                         <div class="form-group">
                             <label for="message">Message</label>
                             <textarea id="message" name="message" required placeholder="Dites-nous comment nous pouvons vous aider..."></textarea>
+                        </div>
+                        <div class="form-privacy">
+                            <p><strong>Avis de confidentialité.</strong> La Fondation CaissaViva utilisera ces données uniquement pour répondre à votre message. Le formulaire est transmis par FormSubmit, un service externe qui utilise reCAPTCHA de Google et conserve les messages pendant 30 jours. Pour consulter, corriger ou supprimer vos données, écrivez à <a href="mailto:fundacion@caissaviva.com">fundacion@caissaviva.com</a>.</p>
+                            <p>Si vous êtes mineur, demandez à l'un de vos parents ou à votre tuteur d'écrire à votre place. N'indiquez ni le nom ni les données de santé de mineurs.</p>
+                        </div>
+                        <div class="form-consent">
+                            <input type="checkbox" id="privacy" name="privacy" value="ok" required>
+                            <label for="privacy">Je suis majeur(e), j'ai lu l'avis de confidentialité et j'accepte que mes données soient utilisées pour répondre à ce message.</label>
                         </div>
                         <button type="submit" class="btn-submit">Envoyer le message</button>
                     </form>
@@ -1128,6 +1168,11 @@
                 document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
             });
         });
+
+        // Confirmation after FormSubmit redirects back
+        if (new URLSearchParams(location.search).get('ok') === '1') {
+            document.getElementById('formOk').hidden = false;
+        }
 
         // Scroll reveal animation
         const observer = new IntersectionObserver((entries) => {
